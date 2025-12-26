@@ -1,0 +1,1 @@
+export const numberToPercent = (n: number) => `${Math.round(n)}%`;
