@@ -7,21 +7,30 @@ import { useEffect } from 'react';
 import { fetchInsights } from '../services/api';
 import { Colors, Layout } from '../theme';
 
+import { useAuthStore } from '../store/useAuthStore';
+
 const Insights: React.FC = () => {
   const [insights, setInsights] = React.useState<any[]>([]);
   const [loading, setLoading] = React.useState(true);
+  const { token } = useAuthStore();
 
   useEffect(() => {
     let mounted = true;
-    fetchInsights().then((r) => {
+    if (!token) return;
+
+    fetchInsights(token).then((r) => {
       if (!mounted) return;
       setInsights(r);
       setLoading(false);
+    }).catch(err => {
+      console.error(err);
+      if (mounted) setLoading(false);
     });
+
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [token]);
 
   return (
     <SafeAreaView style={styles.safe}>
@@ -40,7 +49,7 @@ const Insights: React.FC = () => {
             <FlatList
               data={insights}
               keyExtractor={(i) => i.id}
-              renderItem={({ item }) => <SwipeableInsight title={item.title} subtitle={item.detail} onArchive={() => {}} />}
+              renderItem={({ item }) => <SwipeableInsight title={item.title} subtitle={item.detail} onArchive={() => { }} />}
             />
           )}
         </GlassCard>

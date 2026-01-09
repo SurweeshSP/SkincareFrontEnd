@@ -1,11 +1,10 @@
-import React from 'react';
-import { SafeAreaView, View, Text, FlatList, StyleSheet } from 'react-native';
-import GlassCard from '../components/GlassCard';
-import SwipeableInsight from '../components/SwipeableInsight';
-import EmptyStateSmart from '../components/EmptyStateSmart';
-import { useEffect } from 'react';
-import { fetchInsights } from '../services/api';
-import { Colors, Layout } from '../theme';
+import React, { useEffect } from 'react';
+import { FlatList, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import EmptyStateSmart from '../../components/EmptyStateSmart';
+import GlassCard from '../../components/GlassCard';
+import SwipeableInsight from '../../components/SwipeableInsight';
+import { fetchInsights } from '../../services/api';
+import { Colors, Layout } from '../../theme';
 
 const Insights: React.FC = () => {
   const [insights, setInsights] = React.useState<any[]>([]);
@@ -40,7 +39,7 @@ const Insights: React.FC = () => {
             <FlatList
               data={insights}
               keyExtractor={(i) => i.id}
-              renderItem={({ item }) => <SwipeableInsight title={item.title} subtitle={item.detail} onArchive={() => {}} />}
+              renderItem={({ item }) => <SwipeableInsight title={item.title} subtitle={item.detail} onArchive={() => { }} />}
             />
           )}
         </GlassCard>

@@ -1,6 +1,6 @@
-import { useNavigation, NavigationProp } from '@react-navigation/native';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 import React, { useEffect } from 'react';
-import { SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import FloatingMorphFab from '../components/FloatingMorphFab';
 import GlassCard from '../components/GlassCard';
 import SwipeableInsight from '../components/SwipeableInsight';
@@ -10,6 +10,12 @@ import { Colors, Layout } from '../theme';
 
 type RootStackParamList = {
   Detail: { id: string };
+  Composer: undefined;
+  Profile: undefined;
+
+  FaceScan: undefined;
+  RoutineManager: undefined;
+  Insights: undefined;
 };
 
 const AmbientCanvas: React.FC = () => {
@@ -29,7 +35,30 @@ const AmbientCanvas: React.FC = () => {
   return (
     <SafeAreaView style={styles.root}>
       <View style={{ paddingHorizontal: Layout.spacing.md, marginTop: 18 }}>
-        <Text style={{ color: '#FFF', fontSize: 28, fontWeight: '700' }}>Your Ambient Canvas</Text>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+          <Text style={{ color: '#FFF', fontSize: 28, fontWeight: '700' }}>Your Ambient Canvas</Text>
+          {/* Temporary entry point to other screens */}
+          <View style={{ flexDirection: 'row', gap: 12 }}>
+            <Text
+              onPress={() => nav.navigate('FaceScan')}
+              style={{ color: Colors.accentCyan, fontWeight: '600' }}
+            >
+              Scan Face
+            </Text>
+            <Text
+              onPress={() => nav.navigate('Profile')}
+              style={{ color: Colors.accentCyan, fontWeight: '600' }}
+            >
+              Profile
+            </Text>
+            <Text
+              onPress={() => nav.navigate('RoutineManager')}
+              style={{ color: Colors.accentCyan, fontWeight: '600' }}
+            >
+              Routine
+            </Text>
+          </View>
+        </View>
         <Text style={{ color: 'rgba(255,255,255,0.7)', marginTop: 6 }}>A moment-by-moment view that adapts to your rhythm</Text>
       </View>
 
@@ -38,11 +67,16 @@ const AmbientCanvas: React.FC = () => {
       </View>
 
       <View style={{ paddingHorizontal: Layout.spacing.md, marginTop: 20 }}>
-        <GlassCard style={{ padding: 16 }}>
-          <Text style={{ color: '#FFF', fontWeight: '700', fontSize: 18 }}>Insights</Text>
-          <SwipeableInsight title="You slept 20m longer than usual" subtitle="Consistent wake time maintained" />
-          <SwipeableInsight title="Evening calm improved" subtitle="Breathed for 10 minutes" />
-        </GlassCard>
+        <TouchableOpacity activeOpacity={0.8} onPress={() => nav.navigate('Insights')}>
+          <GlassCard style={{ padding: 16 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+              <Text style={{ color: '#FFF', fontWeight: '700', fontSize: 18 }}>Insights</Text>
+              <Text style={{ color: Colors.accentCyan, fontSize: 14 }}>View All</Text>
+            </View>
+            <SwipeableInsight title="You slept 20m longer than usual" subtitle="Consistent wake time maintained" />
+            <SwipeableInsight title="Evening calm improved" subtitle="Breathed for 10 minutes" />
+          </GlassCard>
+        </TouchableOpacity>
       </View>
 
       <FloatingMorphFab
@@ -53,7 +87,8 @@ const AmbientCanvas: React.FC = () => {
             // navigate to detail
             nav.navigate('Detail', { id: focusedId });
           } else {
-            focusNode('c'); // gentle discovery: focus the 'Now' node
+            // Open Composer
+            nav.navigate('Composer');
           }
         }}
       />
